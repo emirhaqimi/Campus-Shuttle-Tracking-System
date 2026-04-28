@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Driver Dashboard | MMU Shuttle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body data-page="driver">
+
+  <header class="top-nav">
+    <div class="logo">
+      <img src="images/mmu-logo.png" alt="MMU Shuttle" class="nav-logo-img">
+    </div>
+    <nav>
+      <a href="#" data-section="home" class="nav-active">
+        <i class="fas fa-gauge"></i> Dashboard
+      </a>
+      <a href="#" data-section="route">
+        <i class="fas fa-route"></i> Route
+      </a>
+      <a href="#" data-section="status-control">
+        <i class="fas fa-sliders"></i> Control
+      </a>
+      <a href="#" data-section="incident">
+        <i class="fas fa-triangle-exclamation"></i> Report
+      </a>
+      <a href="#" data-section="profile">
+        <i class="fas fa-user"></i> Profile
+      </a>
+      
+     <div class="nav-notification" id="notificationBell" style="cursor: pointer; position: relative; margin-left: 10px;">
+  <i class="fas fa-bell" style="font-size: 1.2rem; color: #3450a1;"></i>
+  <span class="badge" id="notificationCount"
+        style="position: absolute; top: -5px; right: -5px; font-size: 0.7rem; display: none;">
+    0
+  </span>
+</div>
+
+<div id="notificationDropdown" class="notification-dropdown hidden">
+  <div class="notif-title">Notifications</div>
+  <div id="notificationList"></div>
+</div>
+
+
+      <a href="#" class="btn-nav" id="logoutBtn" style="margin-left: 15px;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </nav>
+  </header>
+<section id="home" class="section driver-section">
+    <div class="section-header">
+      <h2><i class="fas fa-user-circle"></i> Driver Dashboard</h2>
+      <p class="section-subtitle">Overview of your current shift and status.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-route"></i></div>
+        <div class="stat-info">
+          <h3 id="driverActiveRoute">0</h3>
+          <p>Current Route</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="stat-info">
+          <h3 id="driverNextDeparture">-</h3>
+          <p>Next Departure</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-info">
+          <h3 id="driverIncidents">0</h3>
+          <p>My Incidents</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-battery-full"></i></div>
+        <div class="stat-info">
+          <h3 id="driverStatus">Ready</h3>
+          <p>Current Status</p>
+        </div>
+      </div>
+    </div>
+
+   <div class="quick-actions">
+      <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+      <div class="actions-grid" style="grid-template-columns: repeat(3, 1fr);">
+        
+        <div class="action-btn" onclick="showSection('status-control')">
+          <i class="fas fa-play-circle" style="color: #3450a1;"></i>
+          <span>Start Trip</span>
+        </div>
+        
+        <div class="action-btn" onclick="showSection('incident')">
+          <i class="fas fa-exclamation-triangle" style="color: #3450a1;"></i>
+          <span>Report Incident</span>
+        </div>
+        
+        <div class="action-btn" onclick="showSection('profile')">
+          <i class="fas fa-user-cog" style="color: #3450a1;"></i>
+          <span>My Profile</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="dashboard-bottom-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px; margin-top: 30px;">
+        
+        <div class="card" style="padding: 25px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 1.1rem; color: #22316f;"><i class="fas fa-calendar-day"></i> Today's Schedule</h3>
+                <button class="btn-secondary" onclick="loadDriverRoute()" style="font-size: 0.8rem; padding: 5px 10px;">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="user-table" style="font-size: 0.9rem;">
+                    <thead>
+                        <tr>
+                            <th style="padding: 12px;">Time</th>
+                            <th style="padding: 12px;">Route Details</th>
+                            <th style="padding: 12px; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardScheduleBody">
+                        <tr><td colspan="3" class="text-center" style="color: #999; padding: 20px;">Loading schedule...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #3450a1, #5a7cf5); color: white; padding: 25px;">
+            <h3 style="margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 20px;">
+                <i class="fas fa-bullhorn"></i> Driver Notices
+            </h3>
+            
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 5px; text-transform: uppercase; font-weight: 600;">Reminder</p>
+                <p style="font-size: 0.95rem;">Please complete the vehicle inspection checklist before starting your first trip of the day.</p>
+            </div>
+
+            <div>
+                <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 5px; text-transform: uppercase; font-weight: 600;">Emergency Contact</p>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-phone-alt"></i>
+                    <span style="font-weight: 600;">+60 3-1234 5678</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+  <section id="route" class="section driver-section hidden">
+    <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+      <h2>Your Assigned Route</h2>
+      <p class="section-subtitle">Details of your upcoming or ongoing journey</p>
+    </div>
+    <div id="routeCardContainer" style="max-width: 800px; margin: 0 auto;">
+      <div id="assignedRoutesList" style="display: flex; flex-direction: column; gap: 30px; padding-bottom: 20px;"></div>
+      <div id="noRouteState" class="hidden" style="text-align: center; padding: 60px 20px; background: white; border-radius: 15px; border: 2px dashed #e0e7ff; margin-top: 20px;">
+          <div style="background: #f0fdf4; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+              <i class="fas fa-mug-hot" style="font-size: 2.5rem; color: #22c55e;"></i>
+          </div>
+          <h3 style="color: #22316f; font-size: 1.5rem; margin-bottom: 10px;">No Route Assigned</h3>
+          <p style="color: #64748b; max-width: 400px; margin: 0 auto 25px;">You currently have no active assignments. Enjoy your break!</p>
+          <button class="btn-secondary" onclick="loadDriverRoute()" style="background: white; border: 1px solid #ccd1e6; color: #555;">
+              <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="status-control" class="section driver-section hidden">
+    <div class="section-header">
+        <h2>Journey Control</h2>
+        <p class="section-subtitle">Select a route to manage.</p>
+    </div>
+    <div class="route-selector-widget">
+        <div class="widget-icon"><i class="fas fa-bus-alt"></i></div>
+        <div class="widget-content">
+            <label class="widget-label">SELECT ASSIGNMENT</label>
+            <div class="custom-select-wrapper">
+                <select id="journeyRouteSelect" class="widget-select" onchange="handleRouteSelection()">
+                    <option value="">-- Loading Routes... --</option>
+                </select>
+                <i class="fas fa-chevron-down widget-arrow"></i>
+            </div>
+        </div>
+        <button onclick="loadCurrentStatus()" class="widget-refresh-btn" title="Sync Data"><i class="fas fa-sync-alt"></i></button>
+    </div>
+    <div id="activeJourneyContainer" class="hidden">
+        <div class="ticket-card">
+            <div class="ticket-bg-circle" style="top: -50px; right: -50px; width: 150px; height: 150px;"></div>
+            <div class="ticket-bg-circle" style="bottom: -80px; left: -20px; width: 100px; height: 100px;"></div>
+            <div class="ticket-header">
+                <div>
+                    <span class="ticket-label">Active Ticket</span>
+                    <div class="ticket-route-id" id="controlRouteId">--</div>
+                    <div class="ticket-meta">
+                        <span id="controlRouteTime"><i class="far fa-clock"></i> --:--</span>
+                        <span>|</span>
+                        <span id="controlDriverId"><i class="far fa-id-badge"></i> --</span>
+                    </div>
+                </div>
+                <div class="ticket-dest">
+                    <div class="dest-small">Destination</div>
+                    <div class="dest-large" id="controlRouteTo">--</div>
+                    <div class="dest-small">from <span id="controlRouteFrom">--</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-box">
+            <div class="timeline-container-pro">
+                <div class="timeline-track-bg"></div>
+                <div class="timeline-track-fill" id="progressLine"></div>
+                <ul class="timeline-steps-pro">
+                    <li class="t-step-pro" id="step-scheduled"><div class="step-circle">1</div><span class="step-label">Scheduled</span></li>
+                    <li class="t-step-pro" id="step-started"><div class="step-circle">2</div><span class="step-label">Started</span></li>
+                    <li class="t-step-pro" id="step-ongoing"><div class="step-circle">3</div><span class="step-label">On-going</span></li>
+                    <li class="t-step-pro" id="step-completed"><div class="step-circle">4</div><span class="step-label">Done</span></li>
+                </ul>
+            </div>
+            <div style="text-align: center; margin-bottom: 30px; margin-top: 20px;">
+                <span id="currentStatusDisplay" style="background: #f0fdf4; padding: 8px 20px; border-radius: 20px; font-weight: 700; color: #166534; letter-spacing: 0.5px; border: 1px solid #bbf7d0;">
+                    STATUS: LOADING...
+                </span>
+            </div>
+            <div class="actions-grid-modern">
+                <button class="btn-action btn-start" onclick="handleUpdateStatus('Journey Started')"><i class="fas fa-play-circle"></i> Start</button>
+                <button class="btn-action btn-ongoing" onclick="handleUpdateStatus('On-going')"><i class="fas fa-road"></i> Ongoing</button>
+                <button class="btn-action btn-delay" onclick="handleUpdateStatus('Delayed')"><i class="fas fa-exclamation-triangle"></i> Delay</button>
+                <button class="btn-action btn-cancel" onclick="handleUpdateStatus('Cancelled')"><i class="fas fa-times-circle"></i> Cancel</button>
+                <button class="btn-action btn-complete" onclick="handleUpdateStatus('Completed')"><i class="fas fa-flag-checkered"></i> Complete Journey</button>
+            </div>
+            <p id="statusMessage" class="form-message" style="margin-top: 15px; text-align: center; font-weight: 500;"></p>
+        </div>
+    </div>
+  </section>
+
+  <section id="incident" class="section driver-section hidden">
+    <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+      <h2>Report Incident</h2>
+      <p class="section-subtitle">Notify the coordinator immediately about issues.</p>
+    </div>
+    <div class="incident-card-wrapper">
+      <form id="incidentForm" class="incident-form">
+        <div class="incident-header-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="form-grid-responsive">
+          <div class="input-group-modern">
+            <label>Affected Route</label>
+            <div class="input-wrapper">
+              <i class="fas fa-route input-icon"></i>
+              <select id="incidentRoute" class="modern-input" required><option value="">Select the route...</option></select>
+              <i class="fas fa-chevron-down input-arrow"></i>
+            </div>
+          </div>
+          <div class="input-group-modern">
+            <label>Incident Type</label>
+            <div class="input-wrapper">
+              <i class="fas fa-tag input-icon"></i>
+              <select id="incidentType" class="modern-input" required>
+                <option value="">What happened?</option>
+                <option value="Delay">Delay (Traffic/Weather)</option>
+                <option value="Breakdown">Vehicle Breakdown</option>
+                <option value="Accident">Accident / Collision</option>
+                <option value="Traffic">Heavy Traffic</option>
+                <option value="Other">Other Issue</option>
+              </select>
+              <i class="fas fa-chevron-down input-arrow"></i>
+            </div>
+          </div>
+        </div>
+        <div class="severity-section">
+          <label>Severity Level</label>
+          <div class="severity-grid">
+            <button type="button" class="severity-btn low" data-severity="Low"><i class="fas fa-info-circle"></i> Low</button>
+            <button type="button" class="severity-btn medium active" data-severity="Medium"><i class="fas fa-exclamation-circle"></i> Medium</button>
+            <button type="button" class="severity-btn high" data-severity="High"><i class="fas fa-radiation-alt"></i> High</button>
+            <button type="button" class="severity-btn critical" data-severity="Critical"><i class="fas fa-skull-crossbones"></i> Critical</button>
+          </div>
+          <input type="hidden" id="incidentSeverity" value="Medium">
+        </div>
+        <div class="input-group-modern">
+          <label>Description / Notes</label>
+          <div class="input-wrapper text-area-wrapper">
+            <i class="fas fa-pen input-icon" style="top: 20px;"></i>
+            <textarea id="incidentDescription" rows="4" class="modern-input" placeholder="Please describe the situation briefly..." required></textarea>
+          </div>
+        </div>
+        <button type="submit" id="submitIncidentBtn" class="btn-submit-incident">
+          <span>Submit Report</span> <i class="fas fa-paper-plane"></i>
+        </button>
+        <p id="incidentMsg" class="form-message" style="text-align: center; margin-top: 15px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="profile" class="section driver-section hidden">
+    <div class="profile-container" style="max-width: 800px; margin: 0 auto;">
+      
+      <div class="card" style="text-align: center; margin-bottom: 25px; padding: 40px; border-top: 5px solid #3450a1;">
+        <div style="width: 100px; height: 100px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 3px solid white; box-shadow: 0 5px 15px rgba(52, 80, 161, 0.2);">
+          <i class="fas fa-user-circle" style="font-size: 3.5rem; color: #3450a1;"></i>
+        </div>
+        <h2 style="margin: 0; color: #22316f; font-weight: 700;">Driver Profile</h2>
+        <p style="color: #64748b; font-size: 0.95rem;">Manage your personal details and contact info.</p>
+      </div>
+
+      <form class="card" id="driverProfileForm" style="padding: 40px;">
+        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+          
+          <div class="form-group">
+            <label style="color: #64748b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-id-badge" style="color: #3450a1; margin-right: 5px;"></i> Driver ID</label>
+            <input type="text" id="driverProfileId" disabled style="background-color: #f1f5f9; font-weight: 600; color: #334155; border-color: #e2e8f0;" />
+          </div>
+
+          <div class="form-group">
+            <label style="color: #64748b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-birthday-cake" style="color: #3450a1; margin-right: 5px;"></i> Age</label>
+            <input type="number" id="driverProfileAge" min="0" max="100" step="1" inputmode="numeric" disabled style="background-color: white;" placeholder="Enter age" />
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="color: #64748b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-user" style="color: #3450a1; margin-right: 5px;"></i> Full Name</label>
+            <input type="text" id="driverProfileName" minlength="1" maxlength="50" pattern="[A-Za-z ]{1,50}" disabled style="background-color: #f1f5f9; color: #334155; border-color: #e2e8f0;" />
+            <small style="color: #94a3b8; font-size: 0.75rem;">Name set by Admin</small>
+          </div>
+
+          <div class="form-group">
+            <label style="color: #64748b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-envelope" style="color: #3450a1; margin-right: 5px;"></i> Email Address</label>
+            <input type="email" id="driverProfileEmail" disabled placeholder="e.g. driver@mmu.edu.my" />
+          </div>
+
+          <div class="form-group">
+            <label style="color: #64748b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-phone" style="color: #3450a1; margin-right: 5px;"></i> Phone Number</label>
+            <input type="tel" id="driverProfilePhone" disabled placeholder="e.g. +60 12-345 6789" />
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+             <label style="color: #64748b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-id-card" style="color: #3450a1; margin-right: 5px;"></i> License Number</label>
+             <input type="text" id="driverLicense" disabled placeholder="Enter license no." />
+          </div>
+        
+        </div> 
+        
+        <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 30px 0;">
+
+        <div style="text-align: center;">
+            <button type="button" id="editDriverProfileBtn" class="btn-primary" style="padding: 12px 40px; font-size: 1rem; box-shadow: 0 10px 20px rgba(255, 183, 3, 0.3);">
+              <i class="fas fa-edit"></i> Edit Profile
+            </button>
+            <p id="driverProfileMsg" class="form-message" style="margin-top: 15px;"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="nextTripSection" class="section driver-section hidden" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 90%; max-width: 600px; box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
+    <div class="card" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left: 5px solid #4CAF50;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #c8e6c9;">
+        <h3 style="margin: 0; color: #2E7D32;">🎉 Journey Complete!</h3>
+        <button onclick="hideNextTripSection()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div style="text-align: center;">
+        <h4 style="color: #2E7D32; margin-bottom: 10px;">Find Next Assignment</h4>
+        <p id="assignmentStatus" style="color: #666;">Ready for the next route?</p>
+        <button class="btn-primary" id="refreshAssignmentBtn" style="background: #4CAF50; margin-top: 15px;">
+          <i class="fas fa-search"></i> Check Available Routes
+        </button>
+      </div>
+      <div class="card" id="availableRouteCard" style="display: none; background: white; margin-top: 20px; border: 2px solid #4CAF50;">
+        <h4 style="color: #2E7D32; margin-bottom: 10px;">🚌 Available Route Found!</h4>
+        <div style="background: #f0f9f0; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+          <p><strong>Route ID:</strong> <span id="availableRouteId">-</span></p>
+          <p><strong>Route:</strong> <span id="availableRouteFrom">-</span> → <span id="availableRouteTo">-</span></p>
+          <p><strong>Time:</strong> <span id="availableRouteTime">-</span></p>
+        </div>
+        <button class="btn-primary" id="acceptRouteBtn" style="width: 100%;">Accept This Route</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="saveSuccessPopup" class="popup-overlay hidden">
+    <div class="popup-container bounce-in">
+      <div class="success-tick-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3 id="popupTitle">Success!</h3>
+      <p id="popupMessage">Action completed successfully.</p>
+      <button id="closePopupBtn" class="btn-popup-ok">OK</button>
+    </div>
+  </div>
+
+  <div id="successModal" class="modal hidden success">
+    <div class="modal-box">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h3 class="success-title" id="successTitle">Success</h3>
+      <p class="success-text" id="successText">Operation completed successfully.</p>
+      <button id="successOkBtn" class="btn-primary" style="min-width: 100px;">OK</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Campus Shuttle Scheduling & Tracking System - Driver Panel</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Helper to switch tabs from HTML inline calls
+    function showSection(sectionId) {
+      const links = document.querySelectorAll('nav a[data-section="' + sectionId + '"]');
+      if (links.length > 0) {
+        links[0].click(); // Trigger the click event listener in script.js
+      } else {
+        document.querySelectorAll('.driver-section').forEach(sec => sec.classList.add('hidden'));
+        document.getElementById(sectionId).classList.remove('hidden');
+      }
+    }
+    
+    function hideNextTripSection() {
+        document.getElementById('nextTripSection').classList.add('hidden');
+    }
+  </script>
+</body>

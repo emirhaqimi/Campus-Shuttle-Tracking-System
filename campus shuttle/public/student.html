@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard | MMU Shuttle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body data-page="student">
+
+  <header class="top-nav">
+    <div class="logo">MMU Shuttle</div>
+    <nav id="studentNav">
+      <a href="#home" class="nav-active"><i class="fas fa-house"></i> Home</a>
+      <a href="#booking"><i class="fas fa-ticket"></i> Booking</a>
+      <a href="#mybookings"><i class="fas fa-list-check"></i> My Bookings</a>
+      <a href="#tracking"><i class="fas fa-map-location-dot"></i> Tracking</a>
+      <a href="#report"><i class="fas fa-exclamation-triangle"></i> Report Incident</a>
+      <a href="#profile"><i class="fas fa-user-circle"></i> Profile</a>
+      
+      <div class="nav-notification" id="notificationBell" style="cursor:pointer; position:relative;">
+  <i class="fas fa-bell" style="font-size:1.2rem; color:#3450a1;"></i>
+  <span class="badge" id="notificationCount" style="display:none;">0</span>
+</div>
+
+<div id="notificationDropdown" class="notification-dropdown hidden">
+  <div class="notif-title">Notifications</div>
+  <div id="notificationList"></div>
+</div>
+
+
+      <a href="#notifications" style="display:none;">Notifications</a>
+      <a href="#" class="btn-nav" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero section active-section" style="background: linear-gradient(135deg, rgba(52, 80, 161, 0.8) 0%, rgba(90, 124, 245, 0.8) 100%) !important; backdrop-filter: blur(10px);">
+    <div class="hero-container">
+      <div class="hero-left">
+        <h1>Campus Shuttle Scheduling & Tracking System</h1>
+        <p>A smart platform for students to manage shuttle routes, bookings, and live tracking on campus.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('available-schedule').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-calendar-alt"></i> View Shuttle Schedule
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="next-shuttle-card" style="background: rgba(255,255,255,0.9);">
+          <h3><i class="fas fa-bus"></i> Today’s Next Shuttle</h3>
+          <div class="card-content">
+            <p><strong>Route:</strong> <span id="heroRoute" style="color: #22316f;">Loading...</span></p>
+            <p><strong>Departure:</strong> <span id="heroDeparture" style="color: #22316f;">Loading...</span></p>
+            <p><strong>Status:</strong> <span id="heroStatus" style="color: #22316f;">Loading...</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="available-schedule" class="section student-home-sub-section" style="background: transparent; padding-top: 40px; padding-bottom: 60px;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+          <h2 style="color: #22316f; margin-bottom: 5px;"><i class="fas fa-calendar-alt"></i> Available Schedule</h2>
+          <p class="section-subtitle">Real-time shuttle routes and departure times.</p>
+        </div>
+        <button class="btn-secondary" onclick="loadStudentSchedule()" style="font-size: 0.85rem; background: white; border: 1px solid #ccd1e6;">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+      
+      <div class="card" style="padding: 0; overflow: hidden; border: none; box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(4px);">
+        <table class="user-table" style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: rgba(229, 235, 255, 0.9);">
+              <th style="color: #3450a1; padding: 15px 20px;">Route ID</th>
+              <th style="color: #3450a1; padding: 15px 20px;">From</th>
+              <th style="color: #3450a1; padding: 15px 20px;">To</th>
+              <th style="color: #3450a1; padding: 15px 20px;">Departure</th>
+              <th style="color: #3450a1; padding: 15px 20px; text-align: center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<section id="booking" class="section" style="background: transparent; padding-top: 50px; padding-bottom: 100px;">
+  <div class="container" style="max-width: 1200px; margin: 0 auto;">
+    
+    <div style="text-align: center; margin-bottom: 50px;">
+      <h2 style="color: #22316f; font-size: 2.5rem; font-weight: 700; letter-spacing: -1px;">Secure Your Seat</h2>
+      <p style="color: #64748b; font-size: 1.1rem; font-weight: 500;">Select a route below to begin your journey.</p>
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden; border: none; box-shadow: 0 20px 50px rgba(34, 49, 111, 0.1); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border-radius: 30px; margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.4);">
+      <table class="user-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: rgba(52, 80, 161, 0.08);">
+            <th style="color: #3450a1; padding: 25px; font-size: 0.85rem; letter-spacing: 1px;">ROUTE</th>
+            <th style="color: #3450a1; font-size: 0.85rem; letter-spacing: 1px;">FROM</th>
+            <th style="color: #3450a1; font-size: 0.85rem; letter-spacing: 1px;">TO</th>
+            <th style="color: #3450a1; font-size: 0.85rem; letter-spacing: 1px;">DEPARTURE</th>
+            <th style="color: #3450a1; text-align: center; font-size: 0.85rem; letter-spacing: 1px;">ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="bookingScheduleBody">
+          </tbody>
+      </table>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px;">
+      
+      <form class="card form" id="bookingForm" style="background: rgba(255, 255, 255, 0.9); border-radius: 25px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid white;">
+        <h3 style="margin-bottom: 30px; color: #22316f; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">
+          <i class="fas fa-id-card-alt" style="color: #ffb703;"></i> Reservation Details
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-group">
+            <label style="color: #64748b; font-weight: 600; font-size: 0.85rem;">Student Name</label>
+            <input type="text" id="studentName" readonly style="background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-weight: 500;">
+          </div>
+          <div class="form-group">
+            <label style="color: #64748b; font-weight: 600; font-size: 0.85rem;">Student ID</label>
+            <input type="text" id="studentId" readonly style="background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-weight: 500;">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="color: #3450a1; font-weight: 700; font-size: 0.85rem;">Assigned Route</label>
+            <select id="routeSelect" required style="border: 2px solid #3450a1; border-radius: 12px; padding: 14px; font-weight: 600; color: #22316f; background: white;">
+              <option value="">-- Select from table above --</option>
+            </select>
+          </div>
+        </div>
+
+       <button type="submit" class="btn-primary" style="
+    width: 100%; 
+    padding: 18px; 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+    border-radius: 15px; 
+    margin-top: 30px; 
+    background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%); 
+    color: #22316f; 
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(251, 133, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+">
+  Confirm Reservation <i class="fas fa-check-circle"></i>
+</button>
+        <p id="bookingMessage" class="form-message" style="text-align: center; margin-top: 20px;"></p>
+      </form>
+
+      <div class="card" style="background: linear-gradient(135deg, #22316f, #3450a1); color: white; border-radius: 25px; padding: 40px; display: flex; flex-direction: column; justify-content: center; border: none;">
+        <h3 style="margin-bottom: 25px; font-size: 1.4rem; color: #ffb703;"><i class="fas fa-info-circle"></i> Quick Guide</h3>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 20px; display: flex; align-items: start; gap: 15px;">
+            <div style="background: rgba(255,255,255,0.2); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <p style="opacity: 0.9; font-size: 0.95rem;">Browse the live schedule and click the <b>"Book"</b> button on your preferred route.</p>
+          </li>
+          <li style="margin-bottom: 20px; display: flex; align-items: start; gap: 15px;">
+            <div style="background: rgba(255,255,255,0.2); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <p style="opacity: 0.9; font-size: 0.95rem;">Review your details in the form. Your ID and Name are automatically verified.</p>
+          </li>
+          <li style="display: flex; align-items: start; gap: 15px;">
+            <div style="background: rgba(255,255,255,0.2); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <p style="opacity: 0.9; font-size: 0.95rem;">Click confirm. Your ticket will appear instantly in the <b>"My Bookings"</b> tab.</p>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="mybookings" class="section" style="background: transparent; padding-top: 50px; padding-bottom: 100px;">
+  <div class="container" style="max-width: 1200px; margin: 0 auto;">
+    
+    <div style="margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div>
+        <h2 style="color: #22316f; font-size: 2.5rem; font-weight: 700; letter-spacing: -1px;">My Journey History</h2>
+        <p style="color: #64748b; font-size: 1.1rem; font-weight: 500;">Manage your active reservations and past trips.</p>
+      </div>
+      <div style="background: rgba(52, 80, 161, 0.1); padding: 10px 20px; border-radius: 15px; color: #3450a1; font-weight: 600;">
+        <i class="fas fa-ticket-alt"></i> Active Tickets
+      </div>
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden; border: none; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1); background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(15px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.4);">
+      <table class="user-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: rgba(52, 80, 161, 0.05); border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <th style="color: #3450a1; padding: 25px; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;">Ticket ID</th>
+            <th style="color: #3450a1; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;">Route & Driver</th>
+            <th style="color: #3450a1; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;">Departure</th>
+            <th style="color: #3450a1; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;">Status</th>
+            <th style="color: #3450a1; text-align: center; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;">Management</th>
+          </tr>
+        </thead>
+        <tbody id="myBookingsBody">
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="tracking" class="section">
+  <div class="container" style="max-width: 1300px; margin: 0 auto;">
+    <div style="margin-bottom: 30px; text-align: center;">
+      <h2 style="color: #22316f; font-size: 2.2rem; font-weight: 700;"><i class="fas fa-satellite-dish" style="color: #3450a1; margin-right: 10px;"></i>Live Campus Radar</h2>
+      <p style="color: #64748b; font-weight: 500;">Real-time GPS tracking for all active MMU shuttle units.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 350px; gap: 25px; min-height: 600px;">
+
+      
+<div class="card" style="padding: 0; border: none; box-shadow: 0 20px 50px rgba(0,0,0,0.1); background:transparent; border-radius: 30px; position: relative; overflow: hidden; height: 100%;">
+        <div id="mmuMap" style="position:absolute; top:0; left:0; right:0; bottom:0; z-index:1;"></div>
+
+
+        
+        <div style="position: absolute; top: 20px; left: 20px; z-index: 1000; background: rgba(0,0,0,0.7); color: #4CAF50; padding: 8px 15px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+          <span style="width: 8px; height: 8px; background: #4CAF50; border-radius: 50%; animation: pulse 1.5s infinite;"></span>
+          LIVE RADAR ACTIVE
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card" style="background: rgba(34, 49, 111, 0.95); color: white; border-radius: 25px; padding: 25px; border: none;">
+          <h3 id="trackingRouteTitle" style="color: #ffb703; font-size: 1.2rem; margin-bottom: 20px;"><i class="fas fa-bus"></i> Selection Required</h3>
+          <div style="display: flex; flex-direction: column; gap: 15px;">
+            <p><strong>Current Operation:</strong> <span id="trackingStatus">Waiting...</span></p>
+            <p><strong>Estimated Arrival:</strong> <span id="trackingEta">--</span></p>
+            <p><strong>Assigned Driver:</strong> <span id="trackingDriver">--</span></p>
+          </div>
+        </div>
+        <div class="card" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border-radius: 25px; padding: 20px; flex-grow: 1; border: 1px solid white;">
+          <h4 style="color: #22316f; margin-bottom: 15px;">Active Shuttles</h4>
+          <div id="activeShuttlesList" style="max-height: 420px; overflow-y: auto; padding-right: 6px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section id="profile" class="section" style="background: transparent; padding-top: 50px; padding-bottom: 100px;">
+  <div class="container" style="max-width: 900px; margin: 0 auto;">
+    
+    <div class="card" style="text-align: center; padding: 40px; border-radius: 25px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(15px); border: 1px solid white; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+      <div style="width: 100px; height: 100px; background: #eef2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 4px solid white; box-shadow: 0 5px 15px rgba(52, 80, 161, 0.1);">
+        <i class="fas fa-user-graduate" style="font-size: 3rem; color: #3450a1;"></i>
+      </div>
+      <h2 style="color: #22316f; margin: 0; font-size: 2.2rem; font-weight: 700;">Student Profile</h2>
+      <p style="color: #64748b; font-weight: 500;">Manage your campus credentials and account settings.</p>
+    </div>
+
+    <div class="card" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 20px 50px rgba(34, 49, 111, 0.08);">
+      <form id="studentProfileForm" class="form">
+        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px;">
+          
+          <div class="form-group">
+            <label style="color: #3450a1; font-weight: 700; font-size: 0.85rem;"><i class="fas fa-id-badge"></i> Student ID</label>
+            <input type="text" id="profileStudentId" readonly style="background: #f8fafc; border: 1px solid #e2e8f0; font-weight: 600; padding: 14px; border-radius: 12px; color: #64748b;">
+          </div>
+
+          <div class="form-group">
+            <label style="color: #3450a1; font-weight: 700; font-size: 0.85rem;"><i class="fas fa-calendar-alt"></i> Age</label>
+            <input type="number" id="profileAge" min="0" max="100" step="1" inputmode="numeric" disabled style="padding: 14px; border-radius: 12px; border: 1px solid #ccd1e6;">
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="color: #3450a1; font-weight: 700; font-size: 0.85rem;"><i class="fas fa-user-circle"></i> Full Name</label>
+            <input type="text" id="profileFullName" minlength="1" maxlength="50" pattern="[A-Za-z ]{1,50}" disabled style="padding: 14px; border-radius: 12px; border: 1px solid #ccd1e6; font-weight: 500;">
+          </div>
+
+          <div class="form-group">
+            <label style="color: #3450a1; font-weight: 700; font-size: 0.85rem;"><i class="fas fa-envelope"></i> Email Address</label>
+            <input type="email" id="profileEmail" disabled style="padding: 14px; border-radius: 12px; border: 1px solid #ccd1e6;">
+          </div>
+
+          <div class="form-group">
+            <label style="color: #3450a1; font-weight: 700; font-size: 0.85rem;"><i class="fas fa-phone"></i> Phone Number</label>
+            <input type="text" id="profilePhone" disabled style="padding: 14px; border-radius: 12px; border: 1px solid #ccd1e6;">
+          </div>
+
+        </div>
+
+        <div style="text-align: center; border-top: 1px solid #f1f5f9; padding-top: 30px;">
+          <button type="button" id="editStudentBtn" class="btn-primary" style="background: #ffb703; color: #22316f; font-weight: 700; padding: 12px 40px; border-radius: 30px; box-shadow: 0 8px 20px rgba(255, 183, 3, 0.3);">
+            <i class="fas fa-edit"></i> Edit Profile
+          </button>
+          <p id="studentProfileMsg" class="form-message" style="margin-top: 15px;"></p>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+<section id="report" class="section" style="background: transparent; padding-top: 40px; padding-bottom: 80px;">
+  <div class="container" style="max-width: 900px; margin: 0 auto;">
+    
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2 style="color: #22316f; font-size: 2.2rem; font-weight: 700;">Report Incident</h2>
+      <p style="color: #64748b; font-weight: 500;">Notify the coordinator immediately about shuttle issues.</p>
+    </div>
+
+    <div class="incident-card-wrapper" style="border-top: 6px solid #e11d48; background: white; border-radius: 20px; padding: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); position: relative;">
+      <div class="incident-header-icon" style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background: #e11d48; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; border: 4px solid white; box-shadow: 0 5px 15px rgba(225, 29, 72, 0.4);">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+
+      <form id="studentIncidentForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+          <div class="form-group">
+            <label style="font-weight: 600; color: #64748b; font-size: 0.85rem; text-transform: uppercase;">Affected Route</label>
+            <select id="incidentRoute" required class="modern-input" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ccd1e6;">
+              <option value="">-- Select Affected Route --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-weight: 600; color: #64748b; font-size: 0.85rem; text-transform: uppercase;">Incident Type</label>
+            <select id="incidentType" required class="modern-input" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ccd1e6;">
+              <option value="">What happened?</option>
+              <option value="Delay">Bus Delay</option>
+              <option value="Full">Bus is Full</option>
+              <option value="Mechanical">Breakdown</option>
+              <option value="Behavior">Driver Behavior</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+          <label style="font-weight: 600; color: #64748b; font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 10px;">Severity Level</label>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+            <button type="button" class="severity-btn low" data-severity="Low" style="padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">Low</button>
+            <button type="button" class="severity-btn medium active" data-severity="Medium" style="padding: 10px; border-radius: 10px; border: 1px solid #3450a1; background: #3450a1; color: white; cursor: pointer;">Medium</button>
+            <button type="button" class="severity-btn high" data-severity="High" style="padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">High</button>
+            <button type="button" class="severity-btn critical" data-severity="Critical" style="padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">Critical</button>
+          </div>
+          <input type="hidden" id="incidentSeverity" value="Medium">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 25px;">
+          <label style="font-weight: 600; color: #64748b; font-size: 0.85rem; text-transform: uppercase;">Description / Notes</label>
+          <textarea id="incidentDescription" required placeholder="Please describe the situation briefly..." style="width: 100%; height: 120px; padding: 15px; border-radius: 12px; border: 1px solid #ccd1e6; resize: none;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 16px; background: #ffb703; color: #22316f; font-weight: 700; border-radius: 12px; border: none; box-shadow: 0 8px 20px rgba(255, 183, 3, 0.3);">
+          Submit Report <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+        </button>
+        <p id="incidentMsg" class="form-message" style="text-align: center; margin-top: 15px;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer">
+    <p>© 2025 Campus Shuttle Scheduling & Tracking System - T10L</p>
+  </footer>
+
+  <!-- Success Popup (reused for profile save) -->
+  <div id="saveSuccessPopup" class="popup-overlay hidden">
+    <div class="popup-container">
+      <div class="popup-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <h3 id="popupTitle">Success!</h3>
+      <p id="popupMessage">Action completed successfully.</p>
+      <button id="closePopupBtn" class="btn-popup-ok">OK</button>
+    </div>
+  </div>
+
+  <div id="successModal" class="modal hidden success">
+    <div class="modal-box">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h3 class="success-title" id="successTitle">Success</h3>
+      <p class="success-text" id="successText">Operation completed successfully.</p>
+      <button id="successOkBtn" class="btn-primary" style="min-width: 100px;">OK</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    function restoreRoleFromToken() {
+      const storedRole = localStorage.getItem("userRole");
+      if (storedRole) return storedRole;
+
+      const token = localStorage.getItem("userToken");
+      if (!token) return null;
+
+      try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        if (payload?.role) localStorage.setItem("userRole", payload.role);
+        if (payload?.userId) localStorage.setItem("userId", payload.userId);
+        return payload?.role || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = restoreRoleFromToken();
+      if (role !== "Student") {
+        window.location.href = "login.html";
+        return;
+      }
+      
+      // Auto-fill student data
+      const userId = localStorage.getItem("userId");
+      document.getElementById("studentId").value = userId || "";
+      
+      document.getElementById("logoutLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.clear();
+        window.location.href = "login.html";
+      });
+      
+      if (typeof loadStudentSchedule === 'function') {
+        loadStudentSchedule();
+      }
+    });
+
+    // Function to bridge home table click to booking form
+    async function quickBook(routeId) {
+        // Switch to Booking tab
+        const bookingLink = document.querySelector('a[href="#booking"]');
+        if (bookingLink) {
+            bookingLink.click();
+        } else {
+            window.location.hash = '#booking';
+        }
+
+        // Ensure booking options are loaded
+        if (typeof loadBookingSchedule === 'function') {
+            await loadBookingSchedule();
+        }
+
+        // Set selected route
+        const routeSelect = document.getElementById('routeSelect');
+        if (routeSelect) {
+            routeSelect.value = routeId;
+
+            // If options were not ready yet, retry shortly
+            if (routeSelect.value !== routeId) {
+                setTimeout(() => {
+                    routeSelect.value = routeId;
+                }, 200);
+            }
+        }
+
+        // Scroll to booking section
+        const bookingSection = document.getElementById('booking');
+        if (bookingSection) {
+            bookingSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Focus reservation details box
+        const reservationForm = document.getElementById('bookingForm');
+        if (reservationForm) {
+            reservationForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const focusField =
+                document.getElementById('studentName') ||
+                document.getElementById('studentId') ||
+                document.getElementById('routeSelect');
+            if (focusField && typeof focusField.focus === 'function') {
+                focusField.focus({ preventScroll: true });
+            }
+        }
+    }
+  </script>
+</body>
+</html>

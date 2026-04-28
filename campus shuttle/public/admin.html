@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard | MMU Shuttle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+
+<body data-page="admin">
+
+
+<!-- TOP NAV -->
+<header class="top-nav">
+    <div class="logo">
+    <img src="images/mmu-logo.png" alt="MMU Shuttle" class="nav-logo-img">
+</div>
+    <nav>
+        <a href="#" data-section="dashboard" class="nav-active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="#" data-section="profile">
+            <i class="fas fa-user"></i> Profile
+        </a>
+        <a href="#" data-section="routes">
+            <i class="fas fa-route"></i> Routes
+        </a>
+        <a href="#" data-section="users">
+            <i class="fas fa-user-plus"></i> Create User
+        </a>
+        <a href="#" data-section="manageUsers">
+            <i class="fas fa-users-cog"></i> Manage Users
+        </a>
+        <a href="#" class="btn-nav" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+</header>
+<!-- DASHBOARD SUMMARY -->
+<section id="dashboard" class="section admin-section">
+    <h2>Admin Dashboard</h2>
+    <p class="section-subtitle">System overview and statistics.</p>
+
+    <!-- STATS CARDS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-route"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalRoutes">0</h3>
+                <p>Total Routes</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalIncidents">0</h3>
+                <p>Pending Incidents</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-bus"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="activeDrivers">0</h3>
+                <p>Active Drivers</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="actions-grid">
+            <div class="action-btn" onclick="showSection('users')">
+                <i class="fas fa-user-plus"></i>
+                <span>Create User</span>
+            </div>
+            <div class="action-btn" onclick="showSection('manageUsers')">
+                <i class="fas fa-user-cog"></i>
+                <span>Manage Users</span>
+            </div>
+            <div class="action-btn" onclick="showSection('routes')">
+                <i class="fas fa-route"></i>
+                <span>View Routes</span>
+            </div>
+      
+            
+        </div>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="recent-activity card">
+        <h3>Recent Activity</h3>
+        <div class="activity-list" id="recentActivityList">
+            <div class="activity-item">
+                <i class="fas fa-info-circle"></i>
+                <span>Welcome to Admin Dashboard</span>
+                <small style="margin-left: auto; color: #999;">Just now</small>
+            </div>
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+
+  <!-- ROUTE MANAGEMENT -->
+<section id="routes" class="section admin-section hidden">
+
+    <h2>Route Management</h2>
+    <p class="section-subtitle">View shuttle routes.</p>
+
+   <div class="user-section-card">
+  <div class="user-section-header">
+    <h3>Routes</h3>
+  </div>
+
+  <div class="table-responsive">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ROUTE ID</th>
+          <th>FROM</th>
+          <th>TO</th>
+          <th>DEPARTURE</th>
+          <th>DRIVER</th>
+        </tr>
+      </thead>
+      <tbody id="adminRoutesBody"></tbody>
+    </table>
+  </div>
+</div>
+
+  </section>
+ 
+
+  <!-- CREATE DRIVER / COORDINATOR -->
+<section id="users" class="section admin-section hidden">
+  
+  <div class="page-container" style="display: block; max-width: 900px; margin: 0 auto;">
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+      <h2 style="color: #22316f; font-weight: 700;">Create New User</h2>
+      <p style="color: #666;">Add new Drivers or Coordinators to the system</p>
+    </div>
+
+    <form id="createUserForm" class="card" style="padding: 40px; border-top: 5px solid #3450a1;">
+      
+      <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+        
+        <div class="form-group" style="grid-column: span 2;">
+          <label><i class="fas fa-user" style="color: #3450a1; margin-right: 8px;"></i>Full Name</label>
+          <input type="text" id="createName" minlength="1" maxlength="50" pattern="[A-Za-z ]{1,50}" placeholder="e.g. Ahmad Ali" required style="padding: 12px; font-size: 1rem;" />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-id-badge" style="color: #3450a1; margin-right: 8px;"></i>User ID</label>
+          <input type="text" id="createUserId" placeholder="e.g. DRIVER05" required style="padding: 12px; font-size: 1rem;" />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-user-tag" style="color: #3450a1; margin-right: 8px;"></i>Assign Role</label>
+          <select id="createRole" required style="padding: 12px; font-size: 1rem; cursor: pointer;">
+            <option value="">-- Select Role --</option>
+            <option value="Driver">Driver</option>
+            <option value="Coordinator">Coordinator</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="grid-column: span 2;">
+          <label><i class="fas fa-lock" style="color: #3450a1; margin-right: 8px;"></i>Password</label>
+          <input type="password" id="createPassword" placeholder="Set initial password" required style="padding: 12px; font-size: 1rem;" />
+        </div>
+
+      </div>
+
+      <p id="createUserMessage" class="form-message" style="text-align: center; margin: 10px 0;"></p>
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <i class="fas fa-plus-circle"></i> Create User Account
+      </button>
+
+    </form>
+  </div>
+</section>
+
+
+<section id="manageUsers" class="section admin-section hidden">
+  <h2>User Management</h2>
+  <p class="section-subtitle">Manage all user accounts in the system</p>
+
+  <!-- STUDENTS -->
+  <div class="user-section-card">
+    <div class="user-section-header">
+      <h3><i class="fas fa-user-graduate"></i> Students</h3>
+      <span class="user-count" id="studentCount">0 users</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="user-table" id="manageStudentsTable">
+        <thead>
+          <tr>
+            <th>USER ID</th>
+            <th>NAME</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody">
+          <tr class="empty-row">
+            <td colspan="3" class="text-center">Loading students...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DRIVERS -->
+  <div class="user-section-card">
+    <div class="user-section-header">
+      <h3><i class="fas fa-bus"></i> Drivers</h3>
+      <span class="user-count" id="driverCount">0 users</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>USER ID</th>
+            <th>NAME</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="driversBody">
+          <tr class="empty-row">
+            <td colspan="3" class="text-center">Loading drivers...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COORDINATORS -->
+  <div class="user-section-card">
+    <div class="user-section-header">
+      <h3><i class="fas fa-user-tie"></i> Coordinators</h3>
+      <span class="user-count" id="coordinatorCount">0 users</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>USER ID</th>
+            <th>NAME</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="coordinatorsBody">
+          <tr class="empty-row">
+            <td colspan="3" class="text-center">Loading coordinators...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- ADMIN PROFILE -->
+<section id="profile" class="section admin-section hidden">
+  
+  <div class="profile-container" style="max-width: 900px; margin: 0 auto;">
+    
+    <div class="card profile-header-card" style="text-align: center; margin-bottom: 25px; background: white; padding: 40px;">
+      <div class="profile-avatar" style="width: 100px; height: 100px; background: #e0e7ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 4px solid white; box-shadow: 0 5px 15px rgba(52, 80, 161, 0.2);">
+        <i class="fas fa-user-tie" style="font-size: 3rem; color: #3450a1;"></i>
+      </div>
+      <h2 style="margin: 0; color: #22316f;">Admin Profile</h2>
+      <p style="color: #666; font-size: 0.95rem;">Manage your account details and security</p>
+    </div>
+
+    <form class="card form" id="adminProfileForm" style="padding: 35px;">
+      <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+        
+        <div class="form-group">
+          <label><i class="fas fa-id-badge" style="color: #3450a1; margin-right: 5px;"></i> Admin ID</label>
+          <input type="text" id="adminId" disabled style="background-color: #f8fafc; font-weight: 600; color: #555;" />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-birthday-cake" style="color: #3450a1; margin-right: 5px;"></i> Age</label>
+          <input type="number" id="adminAge" min="0" max="100" step="1" inputmode="numeric" disabled />
+        </div>
+
+        <div class="form-group" style="grid-column: span 2;">
+          <label><i class="fas fa-user" style="color: #3450a1; margin-right: 5px;"></i> Full Name</label>
+          <input type="text" id="adminName" minlength="1" maxlength="50" pattern="[A-Za-z ]{1,50}" disabled style="font-size: 1.05rem;" />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-envelope" style="color: #3450a1; margin-right: 5px;"></i> Email Address</label>
+          <input type="email" id="adminEmail" disabled />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-phone" style="color: #3450a1; margin-right: 5px;"></i> Phone Number</label>
+          <input type="text" id="adminPhone" disabled />
+        </div>
+      
+      </div> 
+      <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+      <button type="button" class="btn-primary" id="editSaveBtn" style="padding: 12px 30px; font-size: 1rem; width: auto; min-width: 200px; display: block; margin: 0 auto;">
+        <i class="fas fa-edit"></i> Edit Profile
+      </button>
+
+      <p id="adminProfileMsg" class="form-message" style="text-align: center; margin-top: 10px;"></p>
+    </form>
+
+  </div>
+</section>
+
+<div id="successModal" class="modal hidden success">
+  <div class="modal-box">
+    <div class="success-icon">
+      <i class="fas fa-check"></i>
+    </div>
+    <h3 class="success-title" id="successTitle">Success</h3>
+    <p class="success-text" id="successText">Operation completed successfully.</p>
+    <button id="successOkBtn" class="btn-primary" style="min-width: 100px;">OK</button>
+  </div>
+</div>
+
+<div id="saveSuccessPopup" class="popup-overlay hidden">
+  <div class="popup-container bounce-in">
+    <div class="success-tick-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <h3>Success!</h3>
+    <p id="popupMessage">Your profile changes have been saved successfully.</p>
+    <button id="closePopupBtn" class="btn-popup-ok">OK</button>
+  </div>
+</div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Campus Shuttle Scheduling & Tracking System - Admin Panel</p>
+  </footer>
+
+  <!-- ROLE SECURITY -->
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.top-nav nav a[data-section]');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const sectionId = this.dataset.section;
+          showSection(sectionId); // This now updates the highlight too!
+        });
+      });
+    });
+
+    function restoreRoleFromToken() {
+      const storedRole = localStorage.getItem("userRole");
+      if (storedRole) return storedRole;
+
+      const token = localStorage.getItem("userToken");
+      if (!token) return null;
+
+      try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        if (payload?.role) localStorage.setItem("userRole", payload.role);
+        if (payload?.userId) localStorage.setItem("userId", payload.userId);
+        return payload?.role || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const role = restoreRoleFromToken();
+
+    if (role !== "Admin") {
+      alert("Unauthorized Access");
+      window.location.href = "login.html";
+      return;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "login.html";
+    });
+  </script>
+
+  <script>
+      // --- ADD THIS NAVIGATION LOGIC ---
+    document.addEventListener("DOMContentLoaded", () => {
+      const navLinks = document.querySelectorAll('.top-nav nav a[data-section]');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // 1. Remove active class from all links
+          navLinks.forEach(l => l.classList.remove('nav-active'));
+          
+          // 2. Add active class to the clicked link
+          this.classList.add('nav-active');
+          
+          // 3. Show the corresponding section
+          const sectionId = this.getAttribute('data-section');
+          showSection(sectionId);
+        });
+      });
+    });
+    // --- END OF NAVIGATION LOGIC ---
+  </script>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

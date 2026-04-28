@@ -1,0 +1,2830 @@
+/* ==============================
+   RESET & BASE STYLES
+   ============================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  line-height: 1.6;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+
+  /* Light Blue Moving Gradient (Balanced) */
+  background: linear-gradient(135deg,
+    #f3f9ff 0%,
+    #e6f2ff 35%,
+    #d9ecff 65%,
+    #f3f9ff 100%
+  );
+  background-size: 300% 300%;
+  animation: softFlow 14s ease infinite; /* faster */
+}
+
+@keyframes softFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+/* 1. THE MOVING BUS (Real Yellow Color) */
+body::after {
+  content: "🚌";
+  position: fixed;
+  bottom: 40px;
+  left: -150px;
+  font-size: 100px;
+  
+  /* Fully visible real colors */
+  opacity: 1;
+  z-index: -1;
+  filter: none;
+  
+  /* Speed: 25s to cross the screen */
+  animation: driveBus 25s linear infinite;
+}
+
+/* 2. THE ROAD LINE */
+body::before {
+  content: "";
+  position: fixed;
+  bottom: 45px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  /* Brighter white line to match the bright bg */
+  background: rgba(255, 255, 255, 0.6);
+  z-index: -2;
+}
+
+/* ANIMATIONS */
+/* Update this animation to move Right -> Left */
+@keyframes driveBus {
+  from { 
+    left: 110%; /* Start off-screen on the RIGHT */
+  }
+  to { 
+    left: -10%; /* Drive to off-screen on the LEFT */
+  }
+}
+
+@keyframes brightFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* ==============================
+   NAVIGATION
+   ============================== */
+/* Add this new block */
+.top-nav nav {
+  display: flex;
+  align-items: center;
+}
+   .top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2.5rem;
+  background: white;
+  border-bottom: 1px solid #e0e3ef;
+}
+/* Logo Image Styling */
+.nav-logo-img {
+  height: 45px;       /* Sets a perfect height for the navbar */
+  width: auto;        /* Keeps the logo shape correct (doesn't stretch) */
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+/* Update the logo container to align it nicely */
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #3450a1;
+}
+
+.top-nav nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: #333;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.top-nav nav a:hover {
+  background: #e5ebff;
+  color: #22316f;
+}
+
+.btn-nav {
+  background: #3450a1;
+  color: #fff !important;
+}
+
+.nav-active {
+  background: #e5ebff !important;
+  color: #22316f !important;
+  font-weight: 500;
+}
+
+/* ==============================
+   LAYOUT & CONTAINERS
+   ============================== */
+.section {
+  padding: 3rem 8vw;
+}
+
+.section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: #22316f;
+}
+
+.section-subtitle {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.page-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ==============================
+   CARDS
+   ============================== */
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ==============================
+   BUTTONS
+   ============================== */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  border: none;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: #ffb703;
+  color: #222;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #333; /* ← CHANGE TO DARK COLOR */
+  border: 1px solid #ccc; /* ← ALSO CHANGE BORDER TO VISIBLE */
+}
+
+.btn-secondary:hover {
+  background: #f0f0f0;
+  color: #333;
+  border-color: #999;
+}
+
+.btn-small {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-edit {
+  background: #3450a1;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 70px;
+  justify-content: center;
+}
+
+.btn-edit:hover {
+  background: #2c4390;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  opacity: 0.9;
+}
+
+/* ==============================
+   FORMS (for all pages)
+   ============================== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-select,
+.form-input {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 0.5rem;
+  border: 1px solid #ccd1e6;
+  font-size: 0.9rem;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-select:focus,
+.form-input:focus {
+  outline: none;
+  border-color: #3450a1;
+  box-shadow: 0 0 0 2px #3450a122;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-actions {
+  grid-column: span 2;
+  margin-top: 10px;
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.form-message {
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+/* ==============================
+   DASHBOARD/COORDINATOR STYLES
+   ============================== */
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  background: linear-gradient(135deg, #3450a1, #5a7cf5);
+  color: white;
+  font-size: 1.5rem;
+}
+
+.stat-info h3 {
+  font-size: 2rem;
+  margin: 0;
+  color: #2c3e50;
+}
+
+.stat-info p {
+  margin: 5px 0 0 0;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+/* Quick Actions */
+.quick-actions {
+  margin: 30px 0;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.quick-actions .action-btn {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-actions .action-btn:hover {
+  border-color: #3450a1;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(52, 80, 161, 0.15);
+}
+
+.quick-actions .action-btn i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #3450a1;
+}
+
+.quick-actions .action-btn span {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+/* Recent Activity */
+.recent-activity {
+  margin-top: 30px;
+}
+
+.activity-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item i {
+  margin-right: 12px;
+  color: #3450a1;
+}
+
+/* ==============================
+   USER MANAGEMENT (ALL USER TYPES)
+   ============================== */
+#manageUsers {
+  width: 100%;
+  padding: 60px 8vw;
+}
+
+#manageUsers h2 {
+  font-size: 1.8rem;
+  color: #22316f;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.user-section-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0;
+  margin: 0 auto 25px auto;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-width: 1000px;
+  overflow: hidden;
+}
+
+.user-section-header {
+  background: #f8fafc;
+  padding: 20px 25px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-section-header h3 {
+  font-size: 1.2rem;
+  color: #22316f;
+  margin: 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-section-header h3 i {
+  color: #3450a1;
+  font-size: 1.1rem;
+}
+
+.user-count {
+  background: #e5ebff;
+  color: #3450a1;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+
+/* ==============================
+   STATUS & BADGES (for drivers/coordinators)
+   ============================== */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: white;
+}
+
+.status-badge.pending { background: #FF9800; }
+.status-badge.approved { background: #4CAF50; }
+.status-badge.rejected { background: #F44336; }
+.status-badge.resolved { background: #9C27B0; }
+.status-badge.active { background: #4CAF50; }
+.status-badge.inactive { background: #F44336; }
+.status-badge.completed { background: #4CAF50; }
+
+.severity-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: white;
+}
+
+.severity-badge.critical { background: #9C27B0; }
+.severity-badge.high { background: #F44336; }
+.severity-badge.medium { background: #FF9800; }
+.severity-badge.low { background: #4CAF50; }
+
+.badge {
+  background: #dc3545;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}
+
+/* ==============================
+   MODALS (for all pages)
+   ============================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: min(420px, 92vw);
+  border-radius: 22px;
+  padding: 30px 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  text-align: center;
+  animation: popIn 0.25s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Success modal */
+.success-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 3px solid #22c55e;
+  color: #22c55e;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.success-text {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 18px;
+}
+
+#successOkBtn {
+  background: #ffb703;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+#successOkBtn:hover {
+  transform: translateY(-1px);
+}
+
+.modal.success .modal-box {
+  border-top: 6px solid #3450a1;
+}
+
+.modal.success .success-icon {
+  border-color: #3450a1;
+  color: #3450a1;
+}
+
+.modal.success .success-title {
+  color: #22316f;
+}
+
+.modal.danger .modal-box {
+  border-top: 6px solid #ef4444;
+}
+
+/* Modal actions */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.modal-actions button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.modal-actions .btn-approve {
+  background: #4CAF50;
+  color: white;
+}
+
+.modal-actions .btn-reject {
+  background: #F44336;
+  color: white;
+}
+
+/* ==============================
+   UTILITY CLASSES
+   ============================== */
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+.footer {
+  padding: 1rem 8vw;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  justify-content: center;
+  color: #666;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+@media (max-width: 900px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-nav nav {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 1.5rem;
+  }
+  
+  .user-section-card {
+    margin: 0 15px 20px 15px;
+    border-radius: 10px;
+  }
+  
+  .user-section-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .user-count {
+    align-self: flex-start;
+  }
+  
+  .user-table th,
+  .user-table td {
+    padding: 14px 15px;
+    font-size: 0.85rem;
+  }
+  
+  .user-table th:first-child,
+  .user-table td:first-child {
+    padding-left: 20px;
+  }
+  
+  .user-table th:last-child,
+  .user-table td:last-child {
+    padding-right: 20px;
+  }
+  
+  .btn-edit {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  
+  #manageUsers h2 {
+    font-size: 1.5rem;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    grid-column: span 1;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== ROUTES TABLE – FINAL FIX ===== */
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.user-table thead tr {
+  background: #4a6ae8;
+}
+
+.user-table thead th {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 16px 20px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.user-table td {
+  padding: 16px 20px;
+  color: #374151;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+}
+
+/* --- UPDATED TABLE WIDTHS FOR DESCRIPTION (7 Columns) --- */
+
+.user-table th:nth-child(1), .user-table td:nth-child(1) { width: 10%; } /* ID */
+.user-table th:nth-child(2), .user-table td:nth-child(2) { width: 10%; } /* Reporter */
+.user-table th:nth-child(3), .user-table td:nth-child(3) { width: 10%; } /* Route */
+.user-table th:nth-child(4), .user-table td:nth-child(4) { width: 10%; } /* Type */
+
+/* ✅ NEW DESCRIPTION COLUMN (Gives it space to show text) */
+.user-table th:nth-child(5), .user-table td:nth-child(5) { width: 25%; } 
+
+.user-table th:nth-child(6), .user-table td:nth-child(6) { width: 10%; } /* Severity */
+
+/* Action Buttons Column */
+.user-table th:nth-child(7), .user-table td:nth-child(7) { 
+    width: 25% !important; 
+    text-align: center; 
+}
+/* ==============================
+   DRIVER DASHBOARD - COORDINATOR STYLE
+   ============================== */
+
+/* Highlight text */
+.highlight {
+  color: #3450a1;
+  font-weight: 500;
+}
+
+/* Journey Control Action Buttons */
+#status-control .actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#status-control .action-btn {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 25px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#status-control .action-btn:hover {
+  border-color: #3450a1;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(52, 80, 161, 0.15);
+}
+
+#status-control .action-btn i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #3450a1;
+}
+
+#status-control .action-btn span {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+/* Specific button colors */
+.start-journey { border-color: #4CAF50 !important; }
+.start-journey i { color: #4CAF50 !important; }
+
+.mark-ongoing { border-color: #2196F3 !important; }
+.mark-ongoing i { color: #2196F3 !important; }
+
+.report-delay { border-color: #FF9800 !important; }
+.report-delay i { color: #FF9800 !important; }
+
+.cancel-journey { border-color: #F44336 !important; }
+.cancel-journey i { color: #F44336 !important; }
+
+.complete-journey { border-color: #9C27B0 !important; }
+.complete-journey i { color: #9C27B0 !important; }
+
+.next-route { border-color: #6c757d !important; background: #6c757d !important; color: white !important; }
+.next-route i { color: white !important; }
+
+/* Severity buttons */
+.severity-btn.active {
+  background: #3450a1 !important;
+  color: white !important;
+  border-color: #3450a1 !important;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: white;
+}
+
+.status-badge.pending { background: #FF9800; }
+.status-badge.active { background: #4CAF50; }
+.status-badge.completed { background: #9C27B0; }
+.status-badge.cancelled { background: #F44336; }
+
+/* Loading spinner animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* =========================================
+   DRIVER TAB SWITCHING (FINAL OVERRIDE)
+   ========================================= */
+
+/* Hide all sections by default on the driver page */
+body[data-page="driver"] .section {
+    display: none !important;
+}
+
+/* Force show active sections */
+body[data-page="driver"] .section.active-section {
+    display: block !important;
+}
+
+/* Optional: Smooth transition */
+.section.active-section {
+    animation: fadeInTab 0.3s ease-in;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}/* Danger border for the success modal during deletion */
+.modal-box.danger-border {
+    /* Remove the full border */
+    border: none !important;
+    /* Mirror the blue theme style with red */
+    border-top: 6px solid #ef4444 !important; 
+}
+
+/* Ensure the icon also turns red to match the danger theme */
+.danger-border .success-icon {
+    border-color: #ef4444 !important;
+    color: #ef4444 !important;
+}
+/* Action Buttons Styling */
+.btn-small {
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    display: block;
+    width: 80px;
+    margin: 4px auto;
+    color: white;
+    transition: background 0.2s;
+}
+
+.btn-edit {
+    background-color: #3450a1; /* That deep blue from your image */
+}
+
+.btn-edit:hover {
+    background-color: #283e7d;
+}
+
+.btn-delete {
+    background-color: #e53935; /* That bright red */
+}
+
+.btn-delete:hover {
+    background-color: #c62828;
+}.status-badge {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Optional: Make "Journey Started" or "On-going" pulse */
+.status-badge[style*="#4CAF50"], .status-badge[style*="#2196F3"] {
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+.nav-notification:hover i {
+    color: #22316f !important;
+    transform: scale(1.1);
+    transition: 0.2s;
+}
+
+/* Optional: Animation for when a new incident arrives */
+.pulse-red {
+    animation: pulse-red-effect 2s infinite;
+}
+
+@keyframes pulse-red-effect {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7); }
+    70% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(229, 57, 53, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+}
+.btn-small i {
+    margin-right: 5px;
+}
+
+/* Severity badge colors */
+.severity-badge.critical { background: #ffebee; color: #c62828; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+.severity-badge.high { background: #fff3e0; color: #ef6c00; padding: 2px 8px; border-radius: 4px; }
+.severity-badge.medium { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 4px; }
+/* =========================================
+   STUDENT TAB SWITCHING
+   ========================================= */
+
+/* Hide all sections on student page by default */
+body[data-page="student"] .section,
+body[data-page="student"] .hero {
+    display: none !important;
+}
+
+/* Show only the active section */
+body[data-page=\"student\"] .section.active-section,
+body[data-page=\"student\"] .hero.active-section {
+    display: block !important;
+}
+
+/* Fix Hero Layout */
+.hero {
+    padding: 4rem 8vw;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: white;
+}
+
+.hero-text { flex: 1; }
+.hero-card {
+    flex: 0 0 350px;
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid #e0e3ef;
+}
+/* Hide all sections by default on student page */
+body[data-page="student"] .section, 
+body[data-page="student"] .hero {
+    display: none;
+}
+
+/* Show only the active one */
+body[data-page="student"] .active-section {
+    display: block !important;
+}/* Fix for Student Page stacking issue */
+body[data-page="student"] .section {
+    display: none !important;
+}
+
+body[data-page="student"] .section.active-section {
+    display: block !important;
+}
+
+/* Ensure the Hero section within Home displays correctly */
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+}
+
+/* Tab link transition */
+.top-nav nav a {
+    cursor: pointer;
+}
+/* =========================
+   HERO – STUDENT HOME
+   ========================= */
+.hero {
+  background: linear-gradient(135deg, #3450a1, #5a7cf5);
+  color: white;
+  padding: 4rem 8vw;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-left h1 {
+  font-size: 2.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.hero-left p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.95;
+  max-width: 520px;
+}
+
+.hero-actions {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+.hero-actions .btn-primary {
+  background: #ffb703;
+  color: #222;
+}
+
+.hero-actions .btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+/* =========================
+   NEXT SHUTTLE CARD
+   ========================= */
+.next-shuttle-card {
+  background: white;
+  color: #222;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.next-shuttle-card h3 {
+  margin-bottom: 15px;
+  color: #22316f;
+}
+
+.next-shuttle-card p {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   LIGHT SECTION
+   ========================= */
+.light-section {
+  background: #f4f6fb;
+}
+
+/* =========================
+   TABLE FIX
+   ========================= */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 14px;
+  background: #e5ebff;
+  color: #22316f;
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+}
+/* =========================
+   SCHEDULE PREVIEW (HOME)
+   ========================= */
+.schedule-preview {
+  background: #f4f6fb;
+}
+
+.schedule-wrapper {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.schedule-header h2 {
+  color: #22316f;
+  margin-bottom: 4px;
+}
+
+/* =========================
+   TABLE STYLING (EMPTY SAFE)
+   ========================= */
+.schedule-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.schedule-table thead {
+  background: linear-gradient(135deg, #3450a1, #5a7cf5);
+}
+
+.schedule-table th {
+  padding: 16px 18px;
+  color: white;
+  font-weight: 500;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.schedule-table td {
+  padding: 18px;
+  font-size: 0.9rem;
+  color: #374151;
+  border-bottom: 1px solid #eef1f6;
+}
+
+/* Loading row */
+.table-loading td {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Hover effect for real rows later */
+.schedule-table tbody tr:hover:not(.table-loading) {
+  background: #f0f6ff;
+  transition: background 0.2s;
+}
+
+/* Rounded header corners */
+.schedule-table thead tr th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.schedule-table thead tr th:last-child {
+  border-top-right-radius: 12px;
+}
+/* =========================
+   ICON NAV (ADMIN STYLE)
+   ========================= */
+.icon-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.icon-nav a i {
+  font-size: 0.95rem;
+}
+
+.icon-nav a:hover {
+  background: #e5ebff;
+  color: #22316f;
+}
+
+.icon-nav .nav-active {
+  background: #e5ebff;
+  color: #22316f;
+  font-weight: 500;
+}
+
+/* Notification icon only */
+.nav-notification {
+  position: relative;
+  padding: 8px 12px;
+}
+
+.nav-notification span {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+}
+
+/* Logout button icon alignment */
+.btn-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* ==============================
+   SUCCESS POPUP STYLES
+   ============================== */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Dimmed background */
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.popup-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-container {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 90%;
+  transform: scale(0.8);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+}
+
+.popup-overlay.show .popup-container {
+  transform: scale(1);
+}
+
+.success-tick-icon {
+  color: #2ecc71; /* Nice professional green */
+  font-size: 4.5rem;
+  margin-bottom: 15px;
+}
+
+.popup-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #2ecc71; /* Green circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(46, 204, 113, 0.35);
+}
+
+.popup-icon i {
+  color: #ffffff; /* White check */
+  font-size: 3rem;
+}
+
+.popup-container h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.popup-container p {
+  color: #7f8c8d;
+  margin-bottom: 25px;
+}
+
+.btn-popup-ok {
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-popup-ok:hover {
+  background-color: #27ae60;
+}
+/* Action Button Hover Effects */
+.action-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:active:not(:disabled) {
+    transform: translateY(0);
+}/* =========================================
+   DRIVER JOURNEY CONTROL - PRO UI
+   ========================================= */
+
+/* 1. Route Selector Card */
+.selector-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.selector-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.modern-select {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #334155;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modern-select:focus {
+    border-color: #3b82f6;
+    background: white;
+    outline: none;
+}
+
+/* 2. Active Route Ticket Styling */
+.ticket-card {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+    margin-bottom: 30px;
+}
+
+/* Decorative circles */
+.ticket-bg-circle {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+}
+
+.ticket-label {
+    background: rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ticket-route-id {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.ticket-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.ticket-dest {
+    text-align: right;
+}
+
+.dest-large {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dest-small {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* 3. Timeline Styling */
+.timeline-box {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.timeline-track {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.timeline-line-bg {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #f1f5f9;
+    z-index: 1;
+    border-radius: 2px;
+}
+
+.timeline-line-fill {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 0%; /* JS updates this */
+    height: 4px;
+    background: #10b981;
+    z-index: 1;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.t-step {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 80px;
+}
+
+.t-dot {
+    width: 44px;
+    height: 44px;
+    background: white;
+    border: 3px solid #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-weight: 700;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.t-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* Active State for Timeline */
+.t-step.active .t-dot {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.t-step.active .t-label {
+    color: #10b981;
+}
+
+/* 4. Action Buttons Grid */
+.actions-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.btn-action {
+    border: none;
+    padding: 20px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-action i {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.btn-action:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(100%);
+}
+
+/* Specific Button Colors */
+.btn-start { background: #dcfce7; color: #15803d; }
+.btn-ongoing { background: #dbeafe; color: #1d4ed8; }
+.btn-delay { background: #fef3c7; color: #b45309; }
+.btn-cancel { background: #fee2e2; color: #b91c1c; }
+.btn-complete { background: #f3e8ff; color: #7e22ce; grid-column: span 2; } /* Spans 2 cols */
+
+/* =========================================
+   PRO TIMELINE STYLE (GREEN VERSION)
+   ========================================= */
+.timeline-box {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.timeline-container-pro {
+    position: relative;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+/* The Lines */
+.timeline-track-bg {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #e5e7eb; /* Light grey */
+    z-index: 1;
+    border-radius: 2px;
+}
+
+.timeline-track-fill {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 0%; /* Changed by JS */
+    height: 4px;
+    background: #16a34a; /* ✅ GREEN HERE */
+    z-index: 2;
+    border-radius: 2px;
+    transition: width 0.5s ease-in-out;
+}
+
+/* The Steps */
+.timeline-steps-pro {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.t-step-pro {
+    text-align: center;
+    width: 80px;
+}
+
+/* The Circle (Inactive State) */
+.step-circle {
+    width: 34px;
+    height: 34px;
+    background: white;
+    border: 3px solid #e5e7eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-weight: 700;
+    color: #9ca3af;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+/* The Label (Inactive State) */
+.step-label {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* ====================
+   ACTIVE / COMPLETED STATE (GREEN)
+   ==================== */
+/* Make the circle solid GREEN */
+.t-step-pro.active .step-circle {
+    background: #16a34a; /* ✅ GREEN HERE */
+    border-color: #16a34a; /* ✅ GREEN HERE */
+    color: white;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2); /* ✅ GREEN GLOW HERE */
+}
+
+/* Make the label GREEN */
+.t-step-pro.active .step-label {
+    color: #16a34a; /* ✅ GREEN HERE */
+}/* =========================================
+   PREMIUM ROUTE SELECTOR BAR
+   ========================================= */
+
+.route-control-bar {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Soft floating shadow */
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #f1f5f9;
+}
+
+/* 1. The Icon Box on the Left */
+.control-icon-box {
+    width: 50px;
+    height: 50px;
+    background: #eff6ff; /* Light blue bg */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6; /* Blue icon */
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* 2. The Middle Input Area */
+.control-input-group {
+    flex: 1; /* Takes up remaining space */
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.control-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 2px;
+}
+
+/* Wrapper to handle custom arrow */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.premium-select {
+    width: 100%;
+    appearance: none; /* Hides default ugly arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #334155;
+    padding: 5px 30px 5px 0; /* Space for text */
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.premium-select:hover {
+    color: #2563eb;
+}
+
+/* The Custom Arrow Icon */
+.select-arrow-icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; /* Let clicks pass through to select */
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+/* 3. The Refresh Button */
+.btn-control-refresh {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #f1f5f9;
+    background: white;
+    border-radius: 12px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-control-refresh:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #3b82f6;
+    transform: rotate(180deg); /* Cool spin effect on hover */
+}/* =========================================
+   PROFESSIONAL ROUTE SELECTOR (WIDGET STYLE)
+   ========================================= */
+
+.route-selector-widget {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(52, 80, 161, 0.08); /* Soft blue shadow */
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 30px;
+}
+
+.route-selector-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(52, 80, 161, 0.12);
+}
+
+/* 1. Left Icon Circle */
+.widget-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #3450a1, #5a7cf5); /* Your theme blue */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(52, 80, 161, 0.3);
+}
+
+/* 2. Middle Content Area */
+.widget-content {
+    flex: 1; /* Take up all available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.widget-label {
+    font-size: 0.7rem;
+    color: #94a3b8; /* Light grey text */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+/* 3. The Custom Dropdown Wrapper */
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+.widget-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem; /* Slightly smaller for cleaner look */
+    font-weight: 500; /* Regular weight, not too bold */
+    
+    /* CHANGE COLOR HERE */
+    color: #334155; /* Professional Dark Grey (Slate-700) */
+    
+    padding-right: 30px;
+    cursor: pointer;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Optional: Darker grey on hover instead of blue */
+.widget-select:hover {
+    color: #0f172a; /* Almost black on hover */
+}
+
+/* Fix for the options list background (Dropdown menu) */
+.widget-select option {
+    color: #333;
+    background: white;
+    padding: 10px;
+}
+/* Custom Floating Arrow */
+.widget-arrow {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    pointer-events: none; /* Click passes through to select */
+}
+
+/* 4. The Refresh Button */
+.widget-refresh-btn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    background: #f1f5f9; /* Very light grey */
+    border-radius: 50%;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.widget-refresh-btn:hover {
+    background: #e2e8f0;
+    color: #3450a1;
+    transform: rotate(180deg);
+}/* =========================================
+   PREMIUM INCIDENT REPORT FORM
+   ========================================= */
+
+.incident-card-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    position: relative;
+    border-top: 6px solid #e11d48; /* Red warning top border */
+}
+
+/* Floating Header Icon */
+.incident-header-icon {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: #e11d48;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 5px 15px rgba(225, 29, 72, 0.4);
+    border: 4px solid white;
+}
+
+/* Grid for Inputs */
+.form-grid-responsive {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .form-grid-responsive {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modern Input Groups */
+.input-group-modern label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.modern-input {
+    width: 100%;
+    padding: 14px 15px 14px 45px; /* Left padding for icon */
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #334155;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    appearance: none;
+}
+
+.modern-input:focus {
+    background: white;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    outline: none;
+}
+
+/* Icons inside inputs */
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.input-arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+/* Text area specific */
+.text-area-wrapper .modern-input {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Severity Buttons Grid */
+.severity-section {
+    margin-bottom: 25px;
+}
+
+.severity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.severity-btn {
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    border-radius: 12px;
+    color: #64748b;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+}
+
+.severity-btn i {
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+/* Severity Colors & Active States */
+.severity-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* LOW - Green */
+.severity-btn.low.active {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #15803d;
+}
+
+/* MEDIUM - Blue */
+.severity-btn.medium.active {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+
+/* HIGH - Orange */
+.severity-btn.high.active {
+    background: #ffedd5;
+    border-color: #f97316;
+    color: #c2410c;
+}
+
+/* CRITICAL - Red */
+.severity-btn.critical.active {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+    animation: pulse-critical 2s infinite;
+}
+
+@keyframes pulse-critical {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Submit Button */
+.btn-submit-incident {
+    width: 100%;
+    padding: 16px;
+    background: #1e293b; /* Dark Professional */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px rgba(30, 41, 59, 0.2);
+}
+
+.btn-submit-incident:hover {
+    background: #e11d48; /* Turns warning red on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(225, 29, 72, 0.3);
+}/* =========================================
+   INCIDENT FORM DESIGN UPDATE
+   ========================================= */
+
+/* 1. Center the Title */
+#incident .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 2. Yellow Submit Button */
+.btn-submit-incident {
+    width: 100%;
+    padding: 16px;
+    background: #ffb703; /* Yellow */
+    color: #1e293b;      /* Dark Text */
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(255, 183, 3, 0.3);
+}
+
+.btn-submit-incident:hover {
+    background: #e6a400;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 183, 3, 0.4);
+}
+
+/* 3. Fix Severity Button Click Visuals */
+.severity-btn {
+    pointer-events: auto; /* Ensure clickable */
+}/* =========================================
+   STUDENT HOME & TABLE DESIGN
+   ========================================= */
+
+/* Hero Section Refinement */
+body[data-page="student"] .hero {
+    background: linear-gradient(135deg, #3450a1 0%, #5a7cf5 100%) !important;
+    padding: 3rem 8vw !important; /* Reduced padding */
+    color: white !important;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 30px;
+}
+
+/* Fix Big Title */
+.hero-text h1 {
+    font-size: 2.2rem !important; /* Smaller, professional size */
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+/* Professional Table Styling (Matches Coordinator) */
+body[data-page="student"] .table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+body[data-page="student"] .table thead tr {
+    background: #f8fafc; /* Light gray header like admin */
+    border-bottom: 2px solid #e2e8f0;
+}
+
+body[data-page="student"] .table th {
+    padding: 12px 15px;
+    color: #475569;
+    font-weight: 600;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+body[data-page="student"] .table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 0.9rem;
+}
+
+#mmuMap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100% !important;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+
+.tracking-card {
+    display: grid;
+    grid-template-columns: 1fr 300px; /* Map on left, info on right */
+    gap: 20px;
+    padding: 15px;
+}/* =========================================
+   STUDENT HOME PAGE - SPECIFIC BLUE HERO
+   ========================================= */
+
+/* targets ONLY the section with id="home" when it is active */
+body[data-page="student"] #home.hero.active-section {
+    background: linear-gradient(135deg, #3450a1 0%, #5a7cf5 100%) !important;
+    padding: 5rem 8vw !important;
+    color: white !important;
+    display: flex !important; /* side-by-side layout */
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 30px;
+}
+
+/* Force hide the hero if it doesn't have the active-section class */
+body[data-page="student"] .hero:not(.active-section) {
+    display: none !important;
+}
+
+/* Ensure other sections keep the clean white background */
+body[data-page="student"] .section:not(#home) {
+    background: #f4f6fb;
+    color: #222;
+}
+
+/* Fix text color inside the white card to be black */
+#home.hero .next-shuttle-card {
+    background: white !important;
+    color: #000000 !important; /* High contrast black text */
+    padding: 2rem !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    min-width: 350px;
+}
+
+#home.hero .next-shuttle-card span {
+    color: #000000 !important; /* Dynamic data also black */
+}/* Ensure the schedule is hidden when on other tabs (Booking, Profile, etc) */
+.student-home-sub-section {
+    display: none;
+}
+
+/* Show the schedule ONLY when the Home section is active */
+body[data-page="student"] #home.active-section + .student-home-sub-section {
+    display: block !important;
+}
+
+/* Fix for the Hero layout to stop it from trying to be a flex sidebar */
+body[data-page="student"] #home.hero.active-section {
+    display: block !important; /* Changes from flex to block so table can go underneath */
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 0;
+}
+
+/* Maintain the side-by-side inside the blue area only */
+.hero-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding-bottom: 20px;
+}/* Premium Glassmorphism Enhancements */
+#bookingScheduleBody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+#bookingScheduleBody tr:hover {
+    background: rgba(52, 80, 161, 0.04);
+    transform: scale(1.002);
+}
+
+/* Make inputs feel more premium */
+#bookingForm input:focus, 
+#bookingForm select:focus {
+    outline: none;
+    border-color: #ffb703 !important;
+    box-shadow: 0 0 0 4px rgba(255, 183, 3, 0.1);
+}
+
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #3450a1;
+    border-radius: 10px;
+}/* Premium Yellow Button Hover Effect */
+#bookingForm button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(251, 133, 0, 0.45);
+    filter: brightness(1.05);
+}
+
+#bookingForm button[type="submit"]:active {
+    transform: translateY(1px);
+}/* Premium My Bookings Table Enhancements */
+#myBookingsBody tr:hover {
+    background: rgba(52, 80, 161, 0.03);
+}
+
+.btn-cancel-premium {
+    background: #fff;
+    color: #ef4444;
+    border: 1px solid #fee2e2;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-cancel-premium:hover {
+    background: #ef4444;
+    color: #fff;
+    border-color: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Glassmorphism utility */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+}
+/* Floating Tracking Panel */
+.floating-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 320px;
+    pointer-events: none; /* Allows clicking map behind if needed */
+}
+
+.glass-card {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    background: #4CAF50;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #4CAF50;
+    animation: pulseStatus 1.5s infinite;
+}
+
+.info-item label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.info-item p {
+    font-weight: 600;
+    color: #22316f;
+    margin-bottom: 12px;
+}
+
+@keyframes pulseStatus {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Bus Marker Animation */
+.moving-bus-icon {
+    transition: all 1s linear; /* Smooth movement */
+}
+
+body[data-page="login"] .login-box {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 24px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+}
+body[data-page="login"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.45);
+  z-index: 0;
+}
+
+/* Keep login box above overlay */
+body[data-page="login"] .login-box {
+  position: relative;
+  z-index: 10;
+}
+body[data-page="login"] .btn-primary {
+  background: linear-gradient(135deg, #3450a1, #5a7cf5);
+  color: white;
+  box-shadow: 0 10px 30px rgba(52, 80, 161, 0.4);
+}
+
+body[data-page="login"] .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(52, 80, 161, 0.6);
+}
+/* =========================================
+   PREMIUM LOGIN PAGE OVERRIDES
+   ========================================= */
+
+body[data-page="login"] {
+  background-image: url("images/mmu-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+
+
+/* White premium card */
+body[data-page="login"] .login-box {
+  width: 420px;
+  padding: 2.6rem 2.4rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  position: relative;
+  z-index: 2;
+}
+
+/* Title */
+body[data-page="login"] .login-box h2 {
+  color: #22316f;
+  text-align: center;
+  font-size: 1.9rem;
+  margin-bottom: 1.8rem;
+  font-weight: 700;
+}
+
+/* Labels */
+body[data-page="login"] label {
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Inputs */
+body[data-page="login"] input,
+body[data-page="login"] select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid #ccd1e6;
+  background: #ffffff;
+  color: #22316f;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+/* Input focus */
+body[data-page="login"] input:focus,
+body[data-page="login"] select:focus {
+  border-color: #3450a1;
+  box-shadow: 0 0 0 3px rgba(52, 80, 161, 0.15);
+}
+
+/* Login button */
+body[data-page="login"] .btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 0.9rem;
+  border: none;
+  background: linear-gradient(135deg, #3450a1, #5a7cf5);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 0.8rem;
+  box-shadow: 0 10px 25px rgba(52, 80, 161, 0.3);
+}
+
+body[data-page="login"] .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(52, 80, 161, 0.4);
+}
+
+/* Bottom link */
+body[data-page="login"] .link {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+body[data-page="login"] .link a {
+  color: #3450a1;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body[data-page="login"] .link a:hover {
+  text-decoration: underline;
+}
+/* =========================
+   HIDE ANIMATIONS ON LOGIN
+   ========================= */
+
+body[data-page="login"]::after,
+body[data-page="login"]::before {
+  display: none !important;
+}
+/* =========================
+   SIGNUP PAGE = SAME AS LOGIN
+   ========================= */
+
+body[data-page="signup"] {
+  background-image: url("images/mmu-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Darken + blur background */
+body[data-page="signup"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 0;
+}
+
+/* White premium card */
+body[data-page="signup"] .auth-card {
+  width: 420px;
+  padding: 2.6rem 2.4rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  position: relative;
+  z-index: 2;
+}
+
+/* Title */
+body[data-page="signup"] h1 {
+  color: #22316f;
+  text-align: center;
+  font-size: 1.9rem;
+  margin-bottom: 1.8rem;
+  font-weight: 700;
+}
+
+/* Inputs */
+body[data-page="signup"] input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid #ccd1e6;
+  background: #ffffff;
+  color: #22316f;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+body[data-page="signup"] input:focus {
+  border-color: #3450a1;
+  box-shadow: 0 0 0 3px rgba(52, 80, 161, 0.15);
+}
+
+/* Buttons */
+body[data-page="signup"] .btn-primary {
+  background: linear-gradient(135deg, #3450a1, #5a7cf5);
+  color: white;
+  box-shadow: 0 10px 25px rgba(52, 80, 161, 0.3);
+}
+
+body[data-page="signup"] .btn-secondary {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  color: #22316f;
+  box-shadow: 0 10px 25px rgba(251, 133, 0, 0.3);
+}
+
+body[data-page="signup"] .btn-primary:hover,
+body[data-page="signup"] .btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* Footer link */
+body[data-page="signup"] .auth-footer {
+  color: #64748b;
+}
+
+body[data-page="signup"] .auth-footer a {
+  color: #3450a1;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body[data-page="signup"] .auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Kill the moving bus + road */
+body[data-page="signup"]::after,
+body[data-page="signup"]::before {
+  display: none !important;
+}
+/* =========================
+   LOGIN BG – NO BLUR VERSION
+   ========================= */
+
+body[data-page="login"]::before {
+  display: none !important;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  padding: 12px;
+  z-index: 9999;
+}
+
+.notification-dropdown.hidden {
+  display: none;
+}
+
+.notif-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #22316f;
+}
+
+.notification-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.notification-item.unread {
+  background: #f0f6ff;
+  font-weight: 500;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+/* =========================================
+   FIXED TABLE STYLES (Paste this at the bottom)
+   ========================================= */
+
+/* 1. Container - Adds scroll if screen is too small */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+  border: 1px solid #eef2ff;
+}
+
+/* 2. Main Table - 'auto' layout fixes cut-off text */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto; /* <--- CRITICAL FIX: Expands columns to fit names */
+  min-width: 600px;   /* Prevents squashing on small screens */
+}
+
+/* 3. Header Styles */
+.user-table th {
+  background-color: #f8fafc;
+  color: #334155;       /* Dark Blue-Grey Text */
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* 4. Cell/Row Styles */
+.user-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;       /* Dark text so it is visible */
+  font-size: 0.9rem;
+  font-weight: 500;
+  vertical-align: middle;
+  white-space: nowrap;  /* Keeps names on one line */
+}
+
+/* 5. Driver Badge Style (Makes the driver name look like a tag) */
+.user-table td span i.fa-id-badge {
+  color: #3450a1;
+  margin-right: 5px;
+}
+
+/* 6. Hover Effect */
+.user-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* 7. Center specific columns (Checkbox & Actions) */
+.user-table th:first-child, .user-table td:first-child, 
+.user-table th:last-child, .user-table td:last-child {
+  text-align: center;
+  width: 1%;
+}

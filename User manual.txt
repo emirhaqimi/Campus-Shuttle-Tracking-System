@@ -1,0 +1,19 @@
+1. Ensure that Node.js and MongoDB are installed on the system.
+2. Open the command prompt or terminal and navigate to the project folder.
+3. Install all required dependencies by typing: npm install
+4. Start the backend server by typing: node server.js
+5. Once the server is running, open a web browser.
+6. Enter the following address in the browser: http://localhost:3000
+7. The login page will load, and users can proceed to log in or register.
+
+Account creation:
+8. Login using these details to access the Admin dashboard:
+  - User ID: ADMIN01
+  - Password: admin123
+  - Role: Admin
+9. In the Admin Dashboard, click on the 'Create User' quick action button or select 'Create User' from the top navigation bar.
+10. Enter required user details.
+11. Select 'Coordinator' role and click 'Create User Account'. 
+12. Repeat the same steps for Driver. 
+13. Logout, click on 'Sign Up'. 
+14. Register student account (valid email required to verify OTP).
